@@ -1,6 +1,7 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { ChatInterface } from "@/components/chat-interface";
-import { aiInterviewTool } from "@/ai/flows/ai-interview-tool";
+import AiPlaygroundClient from "./ai-playground-client";
 
 export default function AiPlaygroundSection() {
   return (
@@ -27,13 +28,7 @@ export default function AiPlaygroundSection() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="max-w-3xl mx-auto h-[600px]"
         >
-          <ChatInterface
-            aiFunction={aiInterviewTool}
-            inputTransformer={(query) => ({ query })}
-            outputTransformer={(output) => output.answer}
-            title="Recruiter AI Assistant"
-            promptPlaceholder="e.g., What's Rudra's best project in AI?"
-          />
+          <AiPlaygroundClient />
         </motion.div>
       </div>
     </section>

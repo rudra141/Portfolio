@@ -1,4 +1,4 @@
-import { Bot, LineChart, Code, Database, Cloud, Cog, Python } from 'lucide-react';
+import { Bot, LineChart, Code, Database, Cloud, Cog } from 'lucide-react';
 
 export const projects = {
   "AI & Automations": [
@@ -70,7 +70,7 @@ export const skills = [
     category: "Python",
     level: 95,
     description: "Data analysis, machine learning, and web scraping with Pandas, NumPy, Scikit-learn, and FastAPI.",
-    icon: Python,
+    icon: Code,
   },
   {
     category: "SQL",
