@@ -10,7 +10,6 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function WelcomeSound() {
   const [showDialog, setShowDialog] = useState(false);
-  const [audioSrc, setAudioSrc] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const { toast } = useToast();
@@ -18,45 +17,44 @@ export default function WelcomeSound() {
   useEffect(() => {
     const hasVisited = sessionStorage.getItem('hasVisitedRudraflix');
     if (!hasVisited) {
-      setShowDialog(true);
-      sessionStorage.setItem('hasVisitedRudraflix', 'true');
+      // Use a timeout to avoid hydration issues and potential conflicts with the intro animation
+      setTimeout(() => {
+        setShowDialog(true);
+        sessionStorage.setItem('hasVisitedRudraflix', 'true');
+      }, 4500); // Delay should be longer than intro animation
     }
   }, []);
   
   const handlePlayWelcome = async () => {
     setIsLoading(true);
-    if (!audioSrc) {
-      try {
-        const result = await voiceNarration("Welcome to Rudra's Portfolio — An Original Production");
-        setAudioSrc(result.media);
-      } catch (error) {
-        console.error("Error generating welcome narration:", error);
-        toast({
-            title: "Narration Error",
-            description: "Failed to generate welcome message.",
-            variant: "destructive",
-        })
-        setIsLoading(false);
-        setShowDialog(false);
-        return;
-      }
+    try {
+      // Always fetch the audio on click to ensure a direct user-initiated action
+      const result = await voiceNarration("Welcome to Rudra's Portfolio — An Original Production");
+      audioRef.current = new Audio(result.media);
+      
+      // Play the audio. This returns a promise.
+      await audioRef.current.play();
+
+      // If we get here, play() was successful. Now we can close the dialog.
+      setShowDialog(false);
+
+    } catch (error) {
+      console.error("Error generating or playing narration:", error);
+      toast({
+          title: "Audio Error",
+          description: "Could not play the welcome message. Please try again.",
+          variant: "destructive",
+      });
+      // Close the dialog even if it fails
+      setShowDialog(false);
+    } finally {
+      setIsLoading(false);
     }
-    setShowDialog(false);
   };
   
-  useEffect(() => {
-    if (audioSrc && !isLoading) {
-      audioRef.current = new Audio(audioSrc);
-      audioRef.current.play().catch(e => {
-        console.error("Audio play failed:", e);
-        toast({
-            title: "Audio Error",
-            description: "Could not play welcome message.",
-            variant: "destructive",
-        });
-      });
-    }
-  }, [audioSrc, isLoading, toast]);
+  const handleSkip = () => {
+      setShowDialog(false);
+  }
 
   if (!showDialog) return null;
 
@@ -70,7 +68,7 @@ export default function WelcomeSound() {
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="ghost" onClick={() => setShowDialog(false)}>Skip</Button>
+          <Button variant="ghost" onClick={handleSkip}>Skip</Button>
           <Button onClick={handlePlayWelcome} disabled={isLoading} className="bg-primary hover:bg-primary/90">
             {isLoading ? <Loader className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
             {isLoading ? 'Loading...' : 'Play Welcome'}
