@@ -1,3 +1,7 @@
+
+"use client";
+
+import { useState, useEffect } from 'react';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import HeroSection from '@/components/sections/hero';
@@ -6,8 +10,24 @@ import ProjectsSection from '@/components/sections/projects';
 import SkillsSection from '@/components/sections/skills';
 import AiPlaygroundSection from '@/components/sections/ai-playground';
 import WelcomeSound from '@/components/welcome-sound';
+import IntroAnimation from '@/components/intro-animation';
 
 export default function Home() {
+  const [introComplete, setIntroComplete] = useState(false);
+
+  // This logic can be expanded to only show the intro on first visit
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      // setIntroComplete(true);
+    }, 4000); // Duration of the intro animation
+    return () => clearTimeout(timer);
+  }, []);
+
+
+  if (!introComplete) {
+    return <IntroAnimation onComplete={() => setIntroComplete(true)} />;
+  }
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
