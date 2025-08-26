@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Play, Info } from "lucide-react";
 import { useEffect, useState } from "react";
-import Image from "next/image";
 
 const taglines = ["Automation Architect...", "Data Whisperer...", "SaaS Visionary..."];
 
@@ -40,13 +39,6 @@ export default function HeroSection() {
       className="h-screen min-h-[700px] flex items-center justify-center relative text-white text-center"
     >
       <div className="absolute inset-0 bg-background/50 z-0">
-         <Image 
-            src="https://github.com/user-attachments/assets/69fbb6ba-ab3b-4a22-97e1-f0860c612730"
-            alt="DataSpark UI"
-            fill
-            className="object-cover opacity-30"
-            data-ai-hint="data analytics dashboard"
-         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
       </div>
 
