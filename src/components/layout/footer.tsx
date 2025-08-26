@@ -3,11 +3,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin, Twitter, Loader2 } from "lucide-react";
 import Logo from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { contactFormHandler } from "@/ai/flows/contact-form-handler";
+import { useToast } from "@/hooks/use-toast";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/rudra141", name: "GitHub" },
@@ -19,14 +21,41 @@ export default function Footer() {
   const [name, setName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
-  const recipientEmail = "rudraranjan26@gmail.com";
-
-  const createMailtoLink = () => {
-    const subject = `Portfolio Contact - From ${name}`;
-    const body = `Name: ${name}\nEmail: ${senderEmail}\n\nMessage:\n${message}`;
-    return `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !senderEmail || !message) {
+        toast({
+            title: "Missing fields",
+            description: "Please fill out all the fields.",
+            variant: "destructive",
+        });
+        return;
+    }
+    setIsLoading(true);
+    try {
+      await contactFormHandler({ name, email: senderEmail, message });
+      toast({
+        title: "Message Sent!",
+        description: "Thanks for reaching out. I'll get back to you soon.",
+      });
+      setName("");
+      setSenderEmail("");
+      setMessage("");
+    } catch (error) {
+      console.error("Failed to send message:", error);
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
+
 
   return (
     <footer id="contact" className="bg-black/50 border-t border-gray-800 py-12">
@@ -54,7 +83,7 @@ export default function Footer() {
           </div>
           <div className="md:col-span-2">
             <h3 className="font-headline text-3xl text-white mb-6">Get In Touch</h3>
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input
                   type="text"
@@ -62,6 +91,7 @@ export default function Footer() {
                   className="bg-gray-800 border-gray-700 focus:ring-primary"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
+                  disabled={isLoading}
                 />
                 <Input
                   type="email"
@@ -69,6 +99,7 @@ export default function Footer() {
                   className="bg-gray-800 border-gray-700 focus:ring-primary"
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
+                  disabled={isLoading}
                 />
               </div>
               <Textarea
@@ -77,10 +108,18 @@ export default function Footer() {
                 className="bg-gray-800 border-gray-700 focus:ring-primary"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
+                disabled={isLoading}
               />
               <div className="flex justify-between items-center flex-wrap gap-4">
-                <Button asChild className="bg-primary hover:bg-primary/90 px-8">
-                  <a href={createMailtoLink()}>Send Message</a>
+                <Button type="submit" className="bg-primary hover:bg-primary/90 px-8" disabled={isLoading}>
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    "Send Message"
+                  )}
                 </Button>
                 <div className="flex items-center gap-4">
                   <p className="text-muted-foreground text-sm">Download CV:</p>
