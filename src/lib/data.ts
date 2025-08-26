@@ -51,24 +51,6 @@ export const projects = {
       dataAiHint: "sales chart"
     },
   ],
-  "Data Analytics": [
-    {
-      title: "E-commerce Sales Dashboard",
-      description: "A real-time dashboard visualizing sales trends, customer behavior, and inventory levels for an online store.",
-      techStack: ["SQL", "Tableau", "Python"],
-      link: "#",
-      image: "https://placehold.co/400x600.png",
-      dataAiHint: "analytics dashboard"
-    },
-    {
-      title: "Customer Churn Prediction",
-      description: "A machine learning model that predicts customer churn with 92% accuracy, enabling proactive retention campaigns.",
-      techStack: ["Scikit-learn", "Pandas", "Jupyter"],
-      link: "#",
-      image: "https://placehold.co/400x600.png",
-      dataAiHint: "prediction model"
-    },
-  ],
   "Web & SaaS": [
     {
       title: "Project Management SaaS",
