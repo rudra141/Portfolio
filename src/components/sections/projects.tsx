@@ -41,7 +41,7 @@ export default function ProjectsSection() {
             >
               <CarouselContent className="-ml-4">
                 {projects[category].map((project, index) => (
-                   <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                   <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/2">
                       <div className="p-1">
                         <ProjectCard project={project} />
                       </div>

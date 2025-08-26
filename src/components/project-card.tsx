@@ -20,15 +20,15 @@ type ProjectCardProps = {
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <motion.div
-      className="relative shrink-0 w-full aspect-[2/3] rounded-lg overflow-hidden group cursor-pointer"
+      className="relative shrink-0 w-full aspect-video rounded-lg overflow-hidden group cursor-pointer"
       whileHover={{ scale: 1.05, zIndex: 10 }}
       transition={{ duration: 0.3 }}
     >
       <Image
         src={project.image}
         alt={project.title}
-        width={400}
-        height={600}
+        width={1280}
+        height={720}
         className="transition-transform duration-300 group-hover:scale-110 object-cover w-full h-full"
         data-ai-hint={project.dataAiHint}
       />
@@ -48,7 +48,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           whileHover={{ opacity: 1 }}
         >
           <h4 className="font-headline text-2xl text-primary">{project.title}</h4>
-          <p className="text-sm text-muted-foreground mt-2 mb-4">{project.description}</p>
+          <p className="text-sm text-muted-foreground mt-2 mb-4 max-w-md mx-auto">{project.description}</p>
           <div className="flex flex-wrap gap-2 justify-center mb-4">
             {project.techStack.map((tech) => (
               <Badge key={tech} variant="secondary" className="bg-gray-700 text-gray-300">{tech}</Badge>
