@@ -51,6 +51,16 @@ export const projects = {
       dataAiHint: "sales chart"
     },
   ],
+  "Data Analytics": [
+    {
+      title: "DataSpark",
+      description: "An AI-powered SaaS that transforms raw datasets into formulas, insights, and visualizations through a conversational interface.",
+      techStack: ["Next.js", "Genkit", "Google AI", "Clerk", "Recharts", "Tailwind CSS"],
+      link: "https://data-spark.vercel.app/",
+      image: "https://placehold.co/400x600/111827/ffffff.png?text=DataSpark",
+      dataAiHint: "data analytics dashboard"
+    }
+  ],
   "Web & SaaS": [
     {
       title: "Project Management SaaS",
