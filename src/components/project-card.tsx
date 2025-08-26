@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -19,16 +20,16 @@ type ProjectCardProps = {
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <motion.div
-      className="relative shrink-0 w-60 md:w-72 aspect-[2/3] rounded-lg overflow-hidden group cursor-pointer"
+      className="relative shrink-0 w-full aspect-[2/3] rounded-lg overflow-hidden group cursor-pointer"
       whileHover={{ scale: 1.05, zIndex: 10 }}
       transition={{ duration: 0.3 }}
     >
       <Image
         src={project.image}
         alt={project.title}
-        layout="fill"
-        objectFit="cover"
-        className="transition-transform duration-300 group-hover:scale-110"
+        width={400}
+        height={600}
+        className="transition-transform duration-300 group-hover:scale-110 object-cover w-full h-full"
         data-ai-hint={project.dataAiHint}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />

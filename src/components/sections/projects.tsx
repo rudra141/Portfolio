@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -8,13 +9,20 @@ import { Button } from "@/components/ui/button";
 import { Bot } from "lucide-react";
 import { ChatInterface } from "@/components/chat-interface";
 import { projectChatbot } from "@/ai/flows/project-chatbot";
+import { 
+  Carousel, 
+  CarouselContent, 
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const projectCategories = Object.keys(projects) as (keyof typeof projects)[];
 
 export default function ProjectsSection() {
   return (
     <section id="projects" className="bg-background">
-      <div className="container mx-auto px-4 space-y-16">
+      <div className="container mx-auto px-4 space-y-20">
         {projectCategories.map((category) => (
           <motion.div
             key={category}
@@ -23,12 +31,26 @@ export default function ProjectsSection() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="font-headline text-4xl text-white mb-6">{category}</h2>
-            <div className="flex overflow-x-auto space-x-6 pb-4 -mx-4 px-4">
-              {projects[category].map((project, index) => (
-                <ProjectCard key={index} project={project} />
-              ))}
-            </div>
+            <h2 className="font-headline text-4xl text-white mb-8">{category}</h2>
+            <Carousel
+              opts={{
+                align: "center",
+                loop: true,
+              }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-4">
+                {projects[category].map((project, index) => (
+                   <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                      <div className="p-1">
+                        <ProjectCard project={project} />
+                      </div>
+                   </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="text-white hover:text-primary"/>
+              <CarouselNext className="text-white hover:text-primary"/>
+            </Carousel>
           </motion.div>
         ))}
       </div>
