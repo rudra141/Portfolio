@@ -64,7 +64,7 @@ export const projects = {
       title: "ReplyRocket",
       description: "Generate smart, context-aware, and tonally perfect replies for any platform — in seconds.",
       techStack: ["Next.js", "Firebase", "Tailwind CSS", "shadcn/ui"],
-      link: "#",
+      link: "https://reply-rocket.vercel.app/",
       image: "https://github.com/user-attachments/assets/35797dfd-5810-4ca7-977c-0bfed30c4e38",
       dataAiHint: "ai message replies"
     },
