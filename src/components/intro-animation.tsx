@@ -24,7 +24,7 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
 
     const timer = setTimeout(() => {
       setShow(false);
-    }, 2000); // Slightly shorter than the onAnimationComplete to allow fade-out
+    }, 1500); // Slightly shorter than the onAnimationComplete to allow fade-out
 
     return () => {
       clearTimeout(timer);
@@ -48,7 +48,7 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
             style={{ textShadow: "0 0 5px rgba(0,0,0,0.7), 0 0 10px rgba(0,0,0,0.7)" }}
             initial={{ scale: 0.8, opacity: 0.8 }}
             animate={{ scale: 1.2, opacity: 1 }}
-            transition={{ duration: 2.5, ease: "easeIn" }}
+            transition={{ duration: 1.7, ease: "easeIn" }}
           >
             RUDRA RANJAN
           </motion.h1>
