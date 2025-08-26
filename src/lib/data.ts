@@ -31,7 +31,7 @@ export const projects = {
       description: "An automated support system that resolves customer queries using a custom-trained language model.",
       techStack: ["Python", "TensorFlow", "FastAPI"],
       link: "#",
-      image: "https://placehold.co/400x600.png",
+      image: "https://placehold.co/1280x720.png",
       dataAiHint: "robot support"
     },
     {
@@ -39,7 +39,7 @@ export const projects = {
       description: "An AI agent that autonomously browses websites to collect and structure data based on natural language goals.",
       techStack: ["LangChain", "Puppeteer", "Node.js"],
       link: "#",
-      image: "https://placehold.co/400x600.png",
+      image: "https://placehold.co/1280x720.png",
       dataAiHint: "data web"
     },
     {
@@ -47,7 +47,7 @@ export const projects = {
       description: "A system that automates lead qualification and follow-up emails, increasing sales team efficiency by 40%.",
       techStack: ["Zapier", "HubSpot API", "GPT-4"],
       link: "#",
-      image: "https://placehold.co/400x600.png",
+      image: "https://placehold.co/1280x720.png",
       dataAiHint: "sales chart"
     },
   ],
@@ -57,7 +57,7 @@ export const projects = {
       description: "An AI-powered SaaS that transforms raw datasets into formulas, insights, and visualizations through a conversational interface.",
       techStack: ["Next.js", "Genkit", "Google AI", "Clerk", "Recharts", "Tailwind CSS"],
       link: "https://data-spark.vercel.app/",
-      image: "https://placehold.co/400x600/111827/ffffff.png?text=DataSpark",
+      image: "https://github.com/user-attachments/assets/69fbb6ba-ab3b-4a22-97e1-f0860c612730",
       dataAiHint: "data analytics dashboard"
     },
     {
@@ -65,7 +65,7 @@ export const projects = {
       description: "A multi-tenant SaaS platform for team collaboration, featuring task management, timelines, and reporting.",
       techStack: ["React", "Node.js", "PostgreSQL", "Docker"],
       link: "#",
-      image: "https://placehold.co/400x600.png",
+      image: "https://placehold.co/1280x720.png",
       dataAiHint: "software interface"
     },
     {
@@ -73,7 +73,7 @@ export const projects = {
       description: "This very website, built to emulate the Netflix experience with AI-powered interactive features.",
       techStack: ["Next.js", "TailwindCSS", "Framer Motion", "Genkit"],
       link: "#",
-      image: "https://placehold.co/400x600.png",
+      image: "https://placehold.co/1280x720.png",
       dataAiHint: "code screen"
     },
   ],
