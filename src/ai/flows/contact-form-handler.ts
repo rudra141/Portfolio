@@ -6,7 +6,7 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 import * as nodemailer from 'nodemailer';
 
 const ContactFormInputSchema = z.object({
@@ -63,7 +63,7 @@ const contactFormHandlerFlow = ai.defineFlow(
     try {
       await transporter.sendMail(mailOptions);
       return { success: true };
-    } catch (error) an d {
+    } catch (error) {
       console.error('Failed to send email:', error);
       throw new Error('An unexpected error occurred while sending the message.');
     }
