@@ -17,15 +17,22 @@ export default function Home() {
 
   // This logic can be expanded to only show the intro on first visit
   useEffect(() => {
-    const timer = setTimeout(() => {
-      // setIntroComplete(true);
-    }, 4000); // Duration of the intro animation
-    return () => clearTimeout(timer);
+    // We're now controlling the intro visibility from the IntroAnimation component itself
+    // and the onComplete callback. If you wanted to only show the intro once,
+    // you could use localStorage here.
+    const hasSeenIntro = sessionStorage.getItem('hasSeenIntro');
+    if (hasSeenIntro) {
+      setIntroComplete(true);
+    }
   }, []);
-
+  
+  const handleIntroComplete = () => {
+    setIntroComplete(true);
+    sessionStorage.setItem('hasSeenIntro', 'true');
+  }
 
   if (!introComplete) {
-    return <IntroAnimation onComplete={() => setIntroComplete(true)} />;
+    return <IntroAnimation onComplete={handleIntroComplete} />;
   }
 
   return (
