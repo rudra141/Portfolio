@@ -13,11 +13,14 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    audioRef.current = new Audio('/netflix-intro.mp3');
-    audioRef.current.play().catch(error => {
-        console.error("Audio play failed:", error);
-        // If autoplay fails, we should still proceed with the animation and completion.
-    });
+    // Only attempt to create and play audio on the client-side
+    if (typeof window !== 'undefined') {
+      audioRef.current = new Audio('/netflix-intro.mp3');
+      audioRef.current.play().catch(error => {
+          console.error("Audio play failed:", error);
+          // If autoplay fails, we should still proceed with the animation and completion.
+      });
+    }
 
     const timer = setTimeout(() => {
       setShow(false);
@@ -42,6 +45,7 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
         >
           <motion.h1
             className="font-headline text-8xl md:text-9xl text-primary"
+            style={{ textShadow: "0 0 5px rgba(0,0,0,0.7), 0 0 10px rgba(0,0,0,0.7)" }}
             initial={{ scale: 0.8, opacity: 0.8 }}
             animate={{ scale: 1.2, opacity: 1 }}
             transition={{ duration: 4, ease: "easeIn" }}
