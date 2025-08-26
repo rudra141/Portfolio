@@ -68,14 +68,6 @@ export const projects = {
       image: "https://github.com/user-attachments/assets/35797dfd-5810-4ca7-977c-0bfed30c4e38",
       dataAiHint: "ai message replies"
     },
-    {
-      title: "Personal Portfolio Website",
-      description: "This very website, built to emulate the Netflix experience with AI-powered interactive features.",
-      techStack: ["Next.js", "TailwindCSS", "Framer Motion", "Genkit"],
-      link: "#",
-      image: "https://placehold.co/1280x720.png",
-      dataAiHint: "code screen"
-    },
   ],
 };
 
