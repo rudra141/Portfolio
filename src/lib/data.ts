@@ -1,4 +1,28 @@
+
 import { Bot, LineChart, Code, Database, Cloud, Cog } from 'lucide-react';
+
+export const profiles = [
+  {
+    name: 'Recruiter',
+    image: 'https://placehold.co/160x160/0ea5e9/e0f2fe.png',
+    dataAiHint: 'blue furry monster'
+  },
+  {
+    name: 'Developer',
+    image: 'https://placehold.co/160x160/64748b/e2e8f0.png',
+    dataAiHint: 'grey furry monster'
+  },
+  {
+    name: 'Stalker',
+    image: 'https://placehold.co/160x160/dc2626/fecaca.png',
+    dataAiHint: 'red furry monster'
+  },
+  {
+    name: 'Adventurer',
+    image: 'https://placehold.co/160x160/f59e0b/fef3c7.png',
+    dataAiHint: 'yellow furry monster'
+  }
+];
 
 export const projects = {
   "AI & Automations": [
