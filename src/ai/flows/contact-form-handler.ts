@@ -2,12 +2,13 @@
 'use server';
 
 /**
- * @fileOverview Handles sending an email from the portfolio contact form.
+ * @fileOverview Handles sending contact form submissions to a Google Sheet.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import * as nodemailer from 'nodemailer';
+import { google } from 'googleapis';
+import { GoogleAuth } from 'google-auth-library';
 
 const ContactFormInputSchema = z.object({
   name: z.string().describe('The name of the person sending the message.'),
@@ -27,44 +28,40 @@ const contactFormHandlerFlow = ai.defineFlow(
     outputSchema: z.object({ success: z.boolean() }),
   },
   async (input) => {
-    // IMPORTANT: You must set these environment variables in a .env.local file
-    // for this to work.
-    const { EMAIL_SERVER_USER, EMAIL_SERVER_PASSWORD, EMAIL_SERVER_HOST, EMAIL_TO } = process.env;
+    const { GOOGLE_SHEET_ID, GOOGLE_SERVICE_ACCOUNT_CREDENTIALS } = process.env;
 
-    if (!EMAIL_SERVER_USER || !EMAIL_SERVER_PASSWORD || !EMAIL_SERVER_HOST || !EMAIL_TO) {
-      console.error('Missing required email environment variables');
-      throw new Error('Server is not configured to send emails. Please contact the administrator.');
+    if (!GOOGLE_SHEET_ID || !GOOGLE_SERVICE_ACCOUNT_CREDENTIALS) {
+      console.error('Missing required Google Sheets environment variables');
+      throw new Error('Server is not configured for this action. Please contact the administrator.');
     }
 
-    const transporter = nodemailer.createTransport({
-      host: EMAIL_SERVER_HOST,
-      port: 587,
-      secure: false, // true for 465, false for other ports
-      auth: {
-        user: EMAIL_SERVER_USER,
-        pass: EMAIL_SERVER_PASSWORD,
-      },
-    });
-
-    const mailOptions = {
-      from: `"${input.name}" <${EMAIL_SERVER_USER}>`, // sender address
-      to: EMAIL_TO, // list of receivers
-      replyTo: input.email,
-      subject: `New Portfolio Contact from ${input.name}`, // Subject line
-      text: input.message, // plain text body
-      html: `<p>You have a new contact form submission from:</p>
-             <p><b>Name:</b> ${input.name}</p>
-             <p><b>Email:</b> ${input.email}</p>
-             <hr />
-             <p><b>Message:</b></p>
-             <p>${input.message.replace(/\n/g, '<br>')}</p>`, // html body
-    };
-
     try {
-      await transporter.sendMail(mailOptions);
+      const credentials = JSON.parse(GOOGLE_SERVICE_ACCOUNT_CREDENTIALS);
+
+      const auth = new GoogleAuth({
+        credentials,
+        scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+      });
+
+      const sheets = google.sheets({ version: 'v4', auth });
+
+      const timestamp = new Date().toISOString();
+      const values = [[timestamp, input.name, input.email, input.message]];
+      
+      const resource = {
+        values,
+      };
+
+      await sheets.spreadsheets.values.append({
+        spreadsheetId: GOOGLE_SHEET_ID,
+        range: 'Sheet1!A1', // Assumes you want to append to Sheet1. Change if needed.
+        valueInputOption: 'USER_ENTERED',
+        requestBody: resource,
+      });
+
       return { success: true };
     } catch (error) {
-      console.error('Failed to send email:', error);
+      console.error('Failed to write to Google Sheet:', error);
       throw new Error('An unexpected error occurred while sending the message.');
     }
   }

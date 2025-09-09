@@ -25,30 +25,30 @@ export const profiles = [
 ];
 
 export const projects = {
-  "AI & Automations": [
+  "AI PROJECTS": [
     {
-      title: "AI-Powered Customer Support",
-      description: "An automated support system that resolves customer queries using a custom-trained language model.",
-      techStack: ["Python", "TensorFlow", "FastAPI"],
-      link: "#",
-      image: "https://placehold.co/1280x720.png",
-      dataAiHint: "robot support"
+      title: "Water-Well-Predictor",
+      description: "An innovative project designed to assist in making informed decisions about water well construction suitability and groundwater quality. .",
+      techStack: ["Python", "Machine Learning", "Flask"],
+      link: "https://github.com/rudra141/Water-Well-Predictor",
+      image: "https://github.com/user-attachments/assets/7a878555-10d5-4a4b-98aa-400a11b04c5b",
+      dataAiHint: "Water Quality Predictor"
     },
     {
-      title: "Agentic Web Scraper",
-      description: "An AI agent that autonomously browses websites to collect and structure data based on natural language goals.",
-      techStack: ["LangChain", "Puppeteer", "Node.js"],
-      link: "#",
-      image: "https://placehold.co/1280x720.png",
-      dataAiHint: "data web"
+      title: "AeroAgent",
+      description: "AeroAgent is an expert-level agentic AI workflow designed to simulate and optimize airport operations.",
+      techStack: ["Agentic AI", "LSTM", "MILP" , "Streamlit"],
+      link: "https://github.com/rudra141/AeroAgent",
+      image: "https://github.com/user-attachments/assets/8220ba3a-8d4c-4588-b6c2-8fee7fa17b80g",
+      dataAiHint: "Agentic AI for Airport Operations"
     },
     {
-      title: "Sales Process Automation",
+      title: "SKYGUARD",
       description: "A system that automates lead qualification and follow-up emails, increasing sales team efficiency by 40%.",
-      techStack: ["Zapier", "HubSpot API", "GPT-4"],
-      link: "#",
-      image: "https://placehold.co/1280x720.png",
-      dataAiHint: "sales chart"
+      techStack: ["YOLO NAS", "python", "Flask", "WebSocket"],
+      link: "https://github.com/rudra141/SkyGuard",
+      image: "https://github.com/user-attachments/assets/d04e5595-6eeb-40f9-9a23-259b21b83599",
+      dataAiHint: "AI for Drone Detection"
     },
   ],
   "Web & SaaS": [
