@@ -74,61 +74,51 @@ export const projects = {
 export const skills = [
   {
     category: "Python",
-    level: 95,
     description: "Data analysis, machine learning, and web scraping with Pandas, NumPy, Scikit-learn, and FastAPI.",
     icon: Code,
   },
   {
     category: "SQL",
-    level: 90,
     description: "Complex querying, database design, and performance optimization in PostgreSQL and MySQL.",
     icon: Database,
   },
   {
     category: "Machine Learning",
-    level: 90,
     description: "Developing and deploying models for classification, regression, and clustering tasks.",
     icon: Bot,
   },
   {
     category: "Deep Learning",
-    level: 85,
     description: "Building and training neural networks for computer vision (YOLO) and sequential data (LSTM).",
     icon: Bot,
   },
   {
     category: "Generative AI",
-    level: 88,
     description: "Building with LLMs, prompt engineering, and utilizing frameworks like Genkit and LangChain.",
     icon: Bot,
   },
   {
     category: "Agentic AI",
-    level: 85,
     description: "Designing and implementing autonomous AI agents that can reason, plan, and execute tasks.",
     icon: Bot,
   },
   {
     category: "Automations",
-    level: 88,
     description: "Creating agentic workflows and integrating APIs (n8n, Zapier, Make) to streamline business processes.",
     icon: Cog,
   },
   {
     category: "MLOps",
-    level: 80,
     description: "CI/CD pipelines, model deployment, monitoring, and infrastructure management for ML systems.",
     icon: Code,
   },
   {
     category: "Cloud Technologies",
-    level: 75,
     description: "Deploying and managing applications on platforms like Vercel, Firebase, and AWS.",
     icon: Cloud,
   },
   {
     category: "Web & SaaS Development",
-    level: 92,
     description: "Building full-stack, scalable SaaS applications with modern technologies like Next.js, Firebase, and Tailwind CSS.",
     icon: Code,
   },

@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { skills } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -54,16 +53,7 @@ export default function SkillsSection() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground mb-4 h-20">{skill.description}</p>
-                  <div className="w-full h-4 rounded-full bg-gray-700 overflow-hidden">
-                    <motion.div
-                      className="h-full bg-primary"
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%`}}
-                      viewport={{ once: true, amount: 0.8 }}
-                      transition={{ duration: 1, ease: 'easeOut' }}
-                    />
-                  </div>
+                  <p className="text-muted-foreground mb-4">{skill.description}</p>
                 </CardContent>
               </Card>
             </motion.div>
