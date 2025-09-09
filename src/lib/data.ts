@@ -126,4 +126,10 @@ export const skills = [
     description: "Deploying and managing applications on platforms like Vercel, Firebase, and AWS.",
     icon: Cloud,
   },
+  {
+    category: "Web & SaaS Development",
+    level: 92,
+    description: "Building full-stack, scalable SaaS applications with modern technologies like Next.js, Firebase, and Tailwind CSS.",
+    icon: Code,
+  },
 ];
