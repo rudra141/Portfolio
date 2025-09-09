@@ -97,9 +97,9 @@ export const skills = [
     icon: Cog,
   },
   {
-    category: "Web Development",
+    category: "MLOps",
     level: 80,
-    description: "Full-stack development with Next.js/React, Node.js, and modern CSS frameworks like Tailwind.",
+    description: "CI/CD pipelines, model deployment, monitoring, and infrastructure management for ML systems.",
     icon: Code,
   },
   {
