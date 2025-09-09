@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 const socialLinks = [
   { icon: Github, href: "https://github.com/rudra141", name: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/in/rudraranjan/", name: "LinkedIn" },
-  { icon: Twitter, href: "#", name: "Twitter" },
+  { icon: Twitter, href: "https://x.com/Projects117749", name: "Twitter" },
 ];
 
 export default function Footer() {
