@@ -85,9 +85,27 @@ export const skills = [
     icon: Database,
   },
   {
-    category: "AI",
+    category: "Machine Learning",
+    level: 90,
+    description: "Developing and deploying models for classification, regression, and clustering tasks.",
+    icon: Bot,
+  },
+  {
+    category: "Deep Learning",
     level: 85,
-    description: "Building with LLMs, prompt engineering, and utilizing frameworks like LangChain and Genkit.",
+    description: "Building and training neural networks for computer vision (YOLO) and sequential data (LSTM).",
+    icon: Bot,
+  },
+  {
+    category: "Generative AI",
+    level: 88,
+    description: "Building with LLMs, prompt engineering, and utilizing frameworks like Genkit and LangChain.",
+    icon: Bot,
+  },
+  {
+    category: "Agentic AI",
+    level: 85,
+    description: "Designing and implementing autonomous AI agents that can reason, plan, and execute tasks.",
     icon: Bot,
   },
   {
