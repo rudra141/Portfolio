@@ -111,7 +111,7 @@ export const skills = [
   {
     category: "Automations",
     level: 88,
-    description: "Creating agentic workflows and integrating APIs (Zapier, HubSpot) to streamline business processes.",
+    description: "Creating agentic workflows and integrating APIs (n8n, Zapier, Make) to streamline business processes.",
     icon: Cog,
   },
   {
