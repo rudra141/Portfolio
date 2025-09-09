@@ -37,9 +37,12 @@ const contactFormHandlerFlow = ai.defineFlow(
 
     try {
       const credentials = JSON.parse(GOOGLE_SERVICE_ACCOUNT_CREDENTIALS);
+      
+      // Fix for private key newline characters
+      const privateKey = credentials.private_key.replace(/\\n/g, '\n');
 
       const auth = new GoogleAuth({
-        credentials,
+        credentials: { ...credentials, private_key: privateKey },
         scopes: ['https://www.googleapis.com/auth/spreadsheets'],
       });
 
