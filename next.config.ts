@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
         hostname: 'github.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'user-attachments.githubusercontent.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

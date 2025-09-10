@@ -66,10 +66,10 @@ export default function AboutSection() {
           >
             <div className="relative aspect-square md:aspect-[3/4] rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
               <Image
-                src="/WhatsApp Image 2025-09-03 at 12.44.07 PM.jpeg"
+                src="https://github.com/user-attachments/assets/3ef23710-f8ec-4950-9c57-34f765b3731e"
                 alt="Rudra Ranjan"
                 fill
-                className="object-cover scale-105"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent" />
             </div>
