@@ -66,7 +66,7 @@ export default function AboutSection() {
           >
             <div className="relative aspect-square md:aspect-[3/4] rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
               <Image
-                src="/profile-pic.jpeg"
+                src="/WhatsApp Image 2025-09-03 at 12.44.07 PM.jpeg"
                 alt="Rudra Ranjan"
                 fill
                 className="object-cover scale-105"
