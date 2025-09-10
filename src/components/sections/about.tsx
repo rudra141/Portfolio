@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef } from "react";
@@ -65,11 +66,10 @@ export default function AboutSection() {
           >
             <div className="relative aspect-square md:aspect-[3/4] rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
               <Image
-                src="https://placehold.co/600x800.png"
+                src="https://user-attachments.githubusercontent.com/169389234/354784260-23a73ac5-c49b-4e89-a2dd-b88301130d2d.jpeg"
                 alt="Rudra Ranjan"
                 layout="fill"
                 objectFit="cover"
-                data-ai-hint="professional portrait"
                 className="scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent" />
