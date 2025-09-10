@@ -69,8 +69,7 @@ export default function AboutSection() {
                 src="https://user-attachments.githubusercontent.com/169389234/354784260-23a73ac5-c49b-4e89-a2dd-b88301130d2d.jpeg"
                 alt="Rudra Ranjan"
                 fill
-                style={{ objectFit: "cover" }}
-                className="scale-105"
+                className="object-cover scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent" />
             </div>
