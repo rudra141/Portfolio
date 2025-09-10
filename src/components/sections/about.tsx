@@ -66,7 +66,7 @@ export default function AboutSection() {
           >
             <div className="relative aspect-square md:aspect-[3/4] rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
               <Image
-                src="https://user-attachments.githubusercontent.com/169389234/354784260-23a73ac5-c49b-4e89-a2dd-b88301130d2d.jpeg"
+                src="/profile-pic.jpeg"
                 alt="Rudra Ranjan"
                 fill
                 className="object-cover scale-105"
