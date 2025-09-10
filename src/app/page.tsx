@@ -11,23 +11,14 @@ import SkillsSection from '@/components/sections/skills';
 import AiPlaygroundSection from '@/components/sections/ai-playground';
 import WelcomeSound from '@/components/welcome-sound';
 import IntroAnimation from '@/components/intro-animation';
-import ProfileSelection from '@/components/profile-selection';
 
 export default function Home() {
   const [introComplete, setIntroComplete] = useState(false);
-  const [profileSelected, setProfileSelected] = useState(false);
-  const [selectedProfile, setSelectedProfile] = useState<string | null>(null);
 
   useEffect(() => {
     const hasSeenIntro = sessionStorage.getItem('hasSeenIntro');
     if (hasSeenIntro) {
       setIntroComplete(true);
-      // If they've seen the intro, we can assume they also selected a profile
-      const storedProfile = sessionStorage.getItem('selectedProfile');
-      if (storedProfile) {
-        setSelectedProfile(storedProfile);
-        setProfileSelected(true);
-      }
     }
   }, []);
   
@@ -36,18 +27,8 @@ export default function Home() {
     sessionStorage.setItem('hasSeenIntro', 'true');
   }
 
-  const handleProfileSelect = (profileName: string) => {
-    setSelectedProfile(profileName);
-    setProfileSelected(true);
-    sessionStorage.setItem('selectedProfile', profileName);
-  };
-
   if (!introComplete) {
     return <IntroAnimation onComplete={handleIntroComplete} />;
-  }
-  
-  if (!profileSelected) {
-    return <ProfileSelection onProfileSelect={handleProfileSelect} />;
   }
 
   return (
