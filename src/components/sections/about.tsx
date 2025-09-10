@@ -16,7 +16,7 @@ export default function AboutSection() {
   const { toast } = useToast();
 
   const bio =
-    "As a Data Analyst, Agentic AI Builder, and SaaS Innovator, I craft intelligent solutions that drive business growth. My passion lies at the intersection of data, automation, and user-centric product development. I transform complex datasets into actionable insights, build autonomous AI agents that streamline operations, and design scalable SaaS products that users love. Explore my work to see how I'm shaping the future of technology, one project at a time.";
+    "As an Agentic AI Builder and SaaS Innovator, I craft intelligent solutions that drive business growth. My passion lies at the intersection of data, automation, and user-centric product development. I transform complex datasets into actionable insights, build autonomous AI agents that streamline operations, and design scalable SaaS products that users love. Explore my work to see how I'm shaping the future of technology, one project at a time.";
 
   const handlePlayNarration = async () => {
     if (isPlaying && audioRef.current) {
