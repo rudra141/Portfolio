@@ -52,7 +52,7 @@ export default function HeroSection() {
           Rudra Ranjan
         </h1>
         <p className="text-xl md:text-2xl text-muted-foreground mt-4">
-          Data Analyst | Agentic AI Builder | SaaS Innovator
+          Agentic AI Builder | SaaS Innovator
         </p>
         <div className="mt-8 h-8 text-lg text-primary">
           <span>{typedTagline}</span>

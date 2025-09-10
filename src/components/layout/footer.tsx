@@ -64,7 +64,7 @@ export default function Footer() {
           <div className="flex flex-col items-start">
             <Logo />
             <p className="mt-4 text-muted-foreground">
-              Data Analyst | Agentic AI Builder | SaaS Innovator
+              Agentic AI Builder | SaaS Innovator
             </p>
             <div className="mt-6 flex space-x-4">
               {socialLinks.map((link) => (
