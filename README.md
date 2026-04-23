@@ -1,14 +1,14 @@
 # RudraFlix - Rudra Ranjan Portfolio
 
-RudraFlix is a high-performance, cinematic portfolio application built with Next.js 15, Genkit AI, and Tailwind CSS. It features a unique Netflix-inspired theme to showcase the work and skills of Rudra Ranjan.
+RudraFlix is a high-performance, cinematic portfolio application built with Next.js 15, Genkit AI, and Tailwind CSS. It features a unique Netflix-inspired theme to showcase the professional journey of Rudra Ranjan.
 
 ## Features
 
-- **Cinematic Theme**: A fully responsive, dark-mode UI inspired by Netflix.
-- **AI Interview Tool**: An intelligent chatbot in the "AI Playground" that answers recruiter questions using Rudra's actual resume data.
+- **Cinematic Theme**: A fully responsive, dark-mode UI inspired by the Netflix browsing experience.
+- **AI Interview Tool**: An intelligent chatbot in the "AI Playground" that answers recruiter questions using Rudra's comprehensive resume data.
 - **Voice Narration**: Integrated Text-to-Speech (TTS) using Genkit to narrate Rudra's professional bio.
 - **Project Assistant**: A floating AI chatbot specifically designed to help users explore and understand Rudra's various projects.
-- **Dynamic Project Showcase**: Horizontal carousels for browsing projects by category.
+- **Dynamic Project Showcase**: Horizontal carousels for browsing projects by category (AI Projects, Web & SaaS).
 - **Intro Animation**: A dramatic, cinematic entry animation with audio.
 - **Contact Integration**: A custom contact form that processes submissions via AI flows.
 
