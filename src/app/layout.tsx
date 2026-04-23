@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "RudraFlix - Rudra Ranjan Portfolio",
-  description: "Data Analyst | Agentic AI Builder | SaaS Innovator",
+  description: "Agentic AI Builder | SaaS Innovator",
 };
 
 export default function RootLayout({

@@ -36,7 +36,7 @@ const prompt = ai.definePrompt({
   ---
   **Resume of Rudra Ranjan**
 
-  **Professional Identity:** Data Analyst | Agentic AI Builder | SaaS Innovator
+  **Professional Identity:** Agentic AI Builder | SaaS Innovator
 
   **Education:**
   - **Shri Ramdeobaba College Of Engineering And Management, India** (2021 - 2025)
