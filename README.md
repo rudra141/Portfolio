@@ -21,28 +21,44 @@ RudraFlix is a high-performance, cinematic portfolio application built with Next
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
 - **Icons**: [Lucide React](https://lucide.dev/)
 
-## Getting Started
-
-1.  **Clone the repository**:
-    ```bash
-    git clone <your-repo-url>
-    ```
-
-2.  **Install dependencies**:
-    ```bash
-    npm install
-    ```
-
-3.  **Set up environment variables**:
-    Create a `.env.local` file and add your required keys (e.g., `GOOGLE_GENAI_API_KEY`).
-
-4.  **Run the development server**:
-    ```bash
-    npm run dev
-    ```
-
-Open [http://localhost:9002](http://localhost:9002) with your browser to see the result.
-
 ## Professional Identity
 
 **Rudra Ranjan** - Agentic AI Builder | SaaS Innovator
+
+---
+
+## How to Export to GitHub (Directly from Terminal)
+
+To push this project to your GitHub account from the terminal, follow these steps:
+
+1. **Initialize Git**:
+   ```bash
+   git init
+   ```
+
+2. **Add Files**:
+   ```bash
+   git add .
+   ```
+
+3. **Commit Changes**:
+   ```bash
+   git commit -m "Initial commit: RudraFlix Cinematic Portfolio"
+   ```
+
+4. **Set Main Branch**:
+   ```bash
+   git branch -M main
+   ```
+
+5. **Link your GitHub Repo**:
+   (Create an empty repo on GitHub first, then copy its URL)
+   ```bash
+   git remote add origin <YOUR_GITHUB_REPO_URL>
+   ```
+
+6. **Push to GitHub**:
+   ```bash
+   git push -u origin main
+   ```
+   *Note: You may be prompted to authenticate with GitHub.*
